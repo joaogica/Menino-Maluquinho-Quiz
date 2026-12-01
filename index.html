@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz: O Menino Maluquinho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd93b;--card:#fffdf4;--ink:#1d1b3a;--muted:#5a5878;--red:#e4372b;--blue:#1f5fbf;--ok:#1a8a4a;--okbg:#d9f5e3;--badbg:#fde0dc;--line:#1d1b3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a33;--card:#282652;--ink:#fff6d6;--muted:#c4c1e6;--red:#ff6b5e;--blue:#7fb0ff;--ok:#6fe0a0;--okbg:#1d4a35;--badbg:#5a2a2a;--line:#ffd93b}}
+:root[data-theme="dark"]{--bg:#1b1a33;--card:#282652;--ink:#fff6d6;--muted:#c4c1e6;--red:#ff6b5e;--blue:#7fb0ff;--ok:#6fe0a0;--okbg:#1d4a35;--badbg:#5a2a2a;--line:#ffd93b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+header{text-align:center;padding:8px 0 16px}
+.pot{width:110px;height:auto;display:block;margin:0 auto 4px;transform:rotate(-6deg)}
+h1{font-size:clamp(2rem,8vw,3rem);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{margin:6px 0 0;color:var(--muted);font-size:1rem}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:20px;box-shadow:6px 6px 0 var(--line)}
+.bar{height:12px;border:2px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px;background:var(--card)}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .35s}
+.count{font-size:.95rem;color:var(--muted);margin:0 0 12px}
+h2{font-size:1.4rem;line-height:1.2;margin:0 0 16px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;text-align:left;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){background:var(--bg)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--red)}
+.opt:disabled{cursor:default}
+.fb{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:1rem}
+.fb b{display:block}
+.btn{font:inherit;font-weight:700;color:#fff;background:var(--red);border:3px solid var(--line);border-radius:99px;padding:10px 24px;margin-top:16px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.hint{font:inherit;font-size:.95rem;background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:10px}
+.score{font-size:4rem;font-weight:800;line-height:1;margin:0;color:var(--red)}
+.hidden{display:none}
+.start p{margin:0 0 12px}
+.rules{margin:0 0 4px;padding-left:22px}
+.rules li{margin:4px 0}
+.about{margin-top:20px;font-size:.95rem;color:var(--ink)}
+.about p{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="pot" viewBox="0 0 120 90" role="img" aria-label="Panela na cabeça">
+<ellipse cx="60" cy="30" rx="44" ry="10" fill="#8a8fa3" stroke="#1d1b3a" stroke-width="4"/>
+<path d="M18 30 Q16 78 60 80 Q104 78 102 30 Z" fill="#b8bdd0" stroke="#1d1b3a" stroke-width="4"/>
+<path d="M14 40 Q0 40 2 52 M106 40 Q120 40 118 52" fill="none" stroke="#1d1b3a" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="60" cy="30" rx="34" ry="6" fill="#5a5f75"/>
+</svg>
+<h1>Quiz do <span>Menino Maluquinho</span></h1>
+<p class="sub">Modo difícil: 10 perguntas, sem dicas. Aguenta o desafio?</p>
+</header>
+
+<section id="start" class="card start">
+<h2>Bem-vindo(a) ao desafio!</h2>
+<p>O Menino Maluquinho, de Ziraldo, é um dos personagens mais queridos da literatura infantil brasileira. Responda às perguntas e descubra quanto você conhece a história e o autor.</p>
+<ul class="rules">
+<li>10 perguntas de múltipla escolha</li>
+<li>Uma resposta certa em cada uma</li>
+<li>Sem dicas: o modo é difícil</li>
+</ul>
+<button class="btn" id="go" type="button">Começar o quiz</button>
+</section>
+
+<section id="quiz" class="card hidden" aria-live="polite">
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<p class="count" id="count"></p>
+<h2 id="q"></h2>
+<div class="opts" id="opts"></div>
+<button class="hint" id="hintBtn" type="button">Ver dica</button>
+<div class="fb hidden" id="fb"></div>
+<button class="btn hidden" id="next" type="button">Próxima pergunta</button>
+</section>
+
+<section id="end" class="card hidden" aria-live="polite">
+<p class="count">Seu resultado</p>
+<p class="score" id="score"></p>
+<h2 id="msg" style="margin-top:8px"></h2>
+<button class="btn" id="again" type="button">Jogar de novo</button>
+</section>
+
+<section class="about">
+<p><b>Sobre Ziraldo:</b> Ziraldo Alves Pinto foi escritor, desenhista, cartunista e jornalista brasileiro. O Menino Maluquinho foi publicado pela primeira vez em 1980 e conquistou várias gerações de leitores.</p>
+</section>
+</main>
+
+<script>
+var Q=[
+{p:"Em que ano foi publicada a primeira edição de O Menino Maluquinho?",o:["1978","1980","1982","1985"],a:1,e:"A primeira publicação aconteceu em 1980."},
+{p:"Qual alternativa reúne corretamente as profissões de Ziraldo?",o:["Escritor, desenhista, cartunista e jornalista","Escritor, pintor, cineasta e professor","Poeta, arquiteto, jornalista e músico","Romancista, cartunista, editor e ator"],a:0,e:"Ziraldo Alves Pinto foi escritor, desenhista, cartunista e jornalista."},
+{p:"Qual destes temas NÃO é valorizado pela obra?",o:["Imaginação","Amizade","Rivalidade escolar","Descobertas"],a:2,e:"A obra valoriza a imaginação, a amizade, as brincadeiras e as descobertas, não a rivalidade."},
+{p:"Qual destes livros também é de Ziraldo?",o:["O Pequeno Príncipe","Flicts","Marcelo, Marmelo, Martelo","Reinações de Narizinho"],a:1,e:"Flicts, de 1969, é outra obra famosa de Ziraldo. Marcelo, Marmelo, Martelo é de Ruth Rocha, Reinações de Narizinho é de Monteiro Lobato e O Pequeno Príncipe é de Saint-Exupéry."},
+{p:"Em qual estado brasileiro Ziraldo nasceu?",o:["Rio de Janeiro","São Paulo","Bahia","Minas Gerais"],a:3,e:"Ziraldo nasceu em Caratinga, Minas Gerais, em 1932."},
+{p:"Qual afirmação descreve melhor a trajetória do personagem?",o:["Ficou restrito à primeira edição do livro","Só existe em versão de quadrinhos","Conquistou diferentes gerações e ganhou adaptações para outros meios","Foi criado para adultos e depois virou infantil"],a:2,e:"O personagem conquistou várias gerações de leitores e ganhou adaptações para outros meios."},
+{p:"Em qual década foi lançado o filme baseado na obra?",o:["1970","1980","1990","2000"],a:2,e:"O filme O Menino Maluquinho chegou aos cinemas em 1995, mais de uma década depois do livro."},
+{p:"Qual destas qualidades combina MENOS com o personagem?",o:["Criatividade","Alegria","Timidez e medo de brincar","Imaginação"],a:2,e:"O Menino Maluquinho é conhecido pela criatividade, pela alegria e pela imaginação."},
+{p:"Qual é a ordem cronológica correta?",o:["Filme, Flicts, livro do Menino Maluquinho","Livro do Menino Maluquinho, Flicts, filme","Flicts, filme, livro do Menino Maluquinho","Flicts, livro do Menino Maluquinho, filme"],a:3,e:"Flicts (1969), o livro O Menino Maluquinho (1980) e o filme (1995)."},
+{p:"Qual frase resume corretamente a importância da obra?",o:["Apresenta a infância como fase difícil, que exige disciplina","Apresenta a infância de forma divertida, valorizando imaginação, amizade, brincadeiras e descobertas","Apresenta a infância como preparação para o trabalho","Apresenta a infância como tempo de silêncio e obediência"],a:1,e:"A obra mostra a infância de maneira divertida, valorizando a imaginação, a amizade, as brincadeiras e as descobertas."}
+];
+var i=0,s=0,done=false;
+var $=function(id){return document.getElementById(id)};
+function show(){
+  var q=Q[i];done=false;
+  $("count").textContent="Pergunta "+(i+1)+" de "+Q.length;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("q").textContent=q.p;
+  $("fb").className="fb hidden";$("next").className="btn hidden";
+  $("hintBtn").className=q.h?"hint":"hint hidden";$("hintBtn").textContent="Ver dica";
+  var box=$("opts");box.innerHTML="";
+  q.o.forEach(function(t,k){
+    var b=document.createElement("button");
+    b.type="button";b.className="opt";b.textContent=t;
+    b.onclick=function(){pick(k)};
+    box.appendChild(b);
+  });
+}
+function pick(k){
+  if(done)return;done=true;
+  var q=Q[i],bs=$("opts").children;
+  for(var n=0;n<bs.length;n++){bs[n].disabled=true;if(n===q.a)bs[n].classList.add("ok")}
+  var right=k===q.a;
+  if(right)s++;else bs[k].classList.add("bad");
+  var fb=$("fb");fb.className="fb";
+  fb.innerHTML="<b>"+(right?"Isso mesmo!":"Quase!")+"</b>";
+  fb.appendChild(document.createTextNode(q.e));
+  $("hintBtn").className="hint hidden";
+  var nx=$("next");nx.className="btn";
+  nx.textContent=i===Q.length-1?"Ver resultado":"Próxima pergunta";
+  nx.focus();
+}
+$("hintBtn").onclick=function(){$("hintBtn").textContent="Dica: "+Q[i].h};
+$("next").onclick=function(){
+  if(i<Q.length-1){i++;show()}else finish();
+};
+function finish(){
+  $("quiz").className="card hidden";$("end").className="card";
+  $("score").textContent=s+"/"+Q.length;
+  var m=s===Q.length?"Perfeito! Você é fera no Menino Maluquinho!":s>=8?"Muito bem! Você conhece bem o livro e o autor.":s>=5?"Bom começo! Que tal ler o livro de novo?":"Hora de colocar a panela na cabeça e ler o livro!";
+  $("msg").textContent=m;
+}
+$("again").onclick=function(){$("end").className="card hidden";$("start").className="card start";$("go").focus()};
+$("go").onclick=function(){$("start").className="card start hidden";$("quiz").className="card";i=0;s=0;show()};
+</script>
+</body>
+</html>
